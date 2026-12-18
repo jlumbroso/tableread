@@ -1,19 +1,10 @@
 # CLAUDE.md - Project Guidance
 
-> **Instantiating this template?** Placeholders look like ⟦THIS⟧ — fill-and-delete
-> each one (grep-proof on purpose; `just instantiate-check` reports which remain
-> and passes only when none do). Square-bracket text elsewhere is either a
-> per-document mold slot (filled at each mint, not at birth) or the frozen
-> dialogue placeholder `[Fill this in]` — never convert those. *(This note is
-> visible text, not an HTML comment, because the harness strips block comments
-> from the CLAUDE.md it serves at session start — a cold instantiator proved the
-> instructions were sitting exactly where their audience could not see them.
-> Delete this block when instantiation is done.)*
 
-- **Project**: ⟦PROJECT-NAME⟧
-- **Human**: ⟦HUMANS⟧
-- **AI**: ⟦AI-SEATS⟧ <!-- with the crew layer, the roster lives in docs/inbox/agent-sessions.json; name the coordinator seat here -->
-- **Last Updated**: ⟦LAST-UPDATED⟧
+- **Project**: Table Read (`tableread`)
+- **Human**: Jérémie Lumbroso
+- **AI**: Galley 5.2 (`galley@workprint`, Claude Fable 5.2) builds and keeps this repo from the Workprint hive. It has no crew of its own, so the registry here is empty. <!-- with the crew layer, the roster lives in docs/inbox/agent-sessions.json; name the coordinator seat here -->
+- **Last Updated**: 2026-12-17
 
 ---
 
@@ -98,15 +89,15 @@ Tests should:
 **RUN THIS PROJECT'S VERIFICATION GATE BEFORE EVERY COMMIT**
 
 Before serving any change:
-1. Run the project's verification gate: ⟦VERIFICATION-GATE⟧ <!-- test suite, build, linter, or a combination; e.g. `npm test`, `uv run pytest`, `hugo && bin/check` -->
+1. Run the project's verification gate: `just gate` <!-- test suite, build, linter, or a combination; e.g. `npm test`, `uv run pytest`, `hugo && bin/check` -->
 2. Fix any failures before committing
 3. Never serve changes with a failing gate
 
-**Why**: ⟦GATE-WHY⟧ <!-- state what this project's gate actually catches — real classes of bug, real numbers if you have them. A directive that names a real gate gets followed; an unfollowable one teaches every seat that directives are decorative, and that lesson generalizes. -->
+**Why**: `just gate` runs `python3 tools/build.py --check`. It fails when a listed voice has no recording (a play button that stays silent), when a voice's line times are missing or out of order (a switch that lands on the wrong line), or when `index.html` no longer matches `src/page.html` and the data. <!-- state what this project's gate actually catches — real classes of bug, real numbers if you have them. A directive that names a real gate gets followed; an unfollowable one teaches every seat that directives are decorative, and that lesson generalizes. -->
 
 **Process**:
 ```bash
-⟦VERIFICATION-GATE⟧            # Must be green before commit
+just gate                      # Must be green before commit
 git add <explicit paths>       # never -A: stage by path, commit by pathspec — see CONVENTIONS.md, shared-worktree awareness
 git commit -m "..." -- <paths>
 ```
@@ -256,10 +247,10 @@ If the script was successfully used, append as comments how, and what the outcom
 ## Project Context
 
 ### What we're building:
-⟦PROJECT-GOAL⟧ <!-- 1-3 sentences; same token as ONBOARDING's — one text serves both -->
+A public page and dataset where one text is read by many synthetic voices, so a listener can compare them and switch voices without losing their place. This repo holds recordings, texts, timings and the page. It holds no Workprint engine code. <!-- 1-3 sentences; same token as ONBOARDING's — one text serves both -->
 
 ### Current focus:
-⟦CURRENT-FOCUS⟧
+First release: Lear's "The Owl and the Pussy-Cat" in the 30 core voices of Gemini 3.8 Flash TTS. The repo is private until Jérémie publishes it; see ADR-0001.
 
 ### Key decisions made:
 *(List ADRs here as they land, e.g. `- Auth approach — see docs/adr/0001-*.md`. Empty at birth is healthy.)*
@@ -402,6 +393,19 @@ If context window fills mid-work, create `docs/HANDOFF-datetime.md`:
 ## Project-Specific Notes
 
 *(Anything specific to this project that doesn't fit above. Empty at birth is healthy. One standing note: the Prime Directive's corollary means **direct commits to `main` are expected** here — substrate commits never wait for a branch or a prompt, which deliberately overrides harness defaults that say otherwise.)*
+
+### What may live in this repo (read before adding anything)
+
+- **Recordings, texts, timings and the page only.** Workprint is closed-source by Jérémie's ruling
+  (workprint ADR-0025, iteration 4). No pipeline code, prompts or run artifacts come here.
+- **No keys, and no generation IDs.** Generation IDs identify a provider account.
+- **Publishing is Jérémie's alone.** Making the repo public, turning on Pages, or adding a text
+  that is still in copyright needs his word each time.
+- **Same conditions for every voice.** Same text, no instructions, first take. If that ever changes,
+  the page and the README say so beside the recordings it applies to.
+- **Describe sound, never people.** The page gives the provider's style word, pitch and pace. It
+  doesn't say who a voice sounds like.
+- **Names**: `tableread` and the page title were struck by Mint 5, hub ledger №172.
 
 - It's possible the user uses `asdf` for Node.js and Python and the runtime of most languages. You can `source .claude/agent.env` before calling the runtimes, like `python` or `node` to access them through `asdf`'s shims. See: https://asdf-vm.com/manage/configuration.html
 

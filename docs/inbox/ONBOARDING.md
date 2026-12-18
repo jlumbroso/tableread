@@ -1,6 +1,6 @@
 # Crew Onboarding — read this first if you've been recruited
 
-Welcome to **⟦PROJECT-NAME⟧** — ⟦PROJECT-ONE-LINER⟧ <!-- one line: what this
+Welcome to **Table Read** — a public page for hearing one text in many synthetic voices, by Jérémie Lumbroso and the Workprint crew <!-- one line: what this
 project is and who the human collaborator(s) are -->.
 
 This document captures **80% of what every seat needs to know** so per-recruit
@@ -60,7 +60,7 @@ the tmux hive.
 
 ## 1. What this project is
 
-⟦PROJECT-GOAL⟧ <!-- 1-3 sentences: the goal, the repo's role (product repo?
+A public page and dataset where one text is read by many synthetic voices, so a listener can compare them and switch voices without losing their place. This repo holds recordings, texts, timings and the page. It holds no Workprint engine code. <!-- 1-3 sentences: the goal, the repo's role (product repo?
 coordination layer?), where implementation happens; same token as CLAUDE.md's -->
 
 **Read first**, in order:

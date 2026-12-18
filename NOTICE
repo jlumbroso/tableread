@@ -1,5 +1,10 @@
-ADRs for AI — the human-AI collaboration template
-Copyright 2026 Jérémie Lumbroso and the ADRs4AI crews
+Table Read
+Copyright 2026 Jérémie Lumbroso
 
-Licensed under the Apache License, Version 2.0 (relicensed from MIT at the
-rights-holder's word, 2026-10-18, with v3.12.0).
+Licensed under Creative Commons Attribution 4.0 International (see LICENSE).
+
+The collaboration files (CLAUDE.md, justfile, docs/, scripts/) derive from human-AI-collaboration-template-A
+by Jérémie Lumbroso and the ADRs4AI crews: https://github.com/ADRs4AI/human-ai-collaboration-template-A
+
+"The Owl and the Pussy-Cat" by Edward Lear (1871) is in the public domain.
+Gemini is a trademark of Google LLC. This project is not affiliated with or endorsed by Google.
