@@ -3,9 +3,13 @@
 **The same text in every synthetic voice.**
 
 A table read is film's name for many voices reading one script around one table.
-This repository holds one short text read by every core voice of a speech model,
-and a page for comparing them: press play on one voice, then on another, and it
-takes over at the same place in the text.
+This repository holds two short texts read by every core voice of a speech model,
+and a page with a tab for each:
+
+- **One voice: a poem.** Press play on one voice, then on another, and it takes
+  over at the same place in the text.
+- **Three voices: a scene.** Cast any voice in each of three roles, play the scene,
+  and recast while it runs.
 
 **Listen: https://jlumbroso.github.io/tableread/** (or open `index.html` in a browser).
 
@@ -17,15 +21,31 @@ takes over at the same place in the text.
 | `audio/owl-and-the-pussy-cat/gemini-3.8-flash-tts/` | 30 recordings, one per voice. MP3, 96 kbps, mono. |
 | `data/owl-and-the-pussy-cat/gemini-3.8-flash-tts.json` | For each voice: the provider's style word, duration, the start time of every line, and median pitch. |
 | `texts/owl-and-the-pussy-cat.txt` | The text exactly as it was sent to the model. |
+| `audio/the-importance-of-being-earnest/gemini-3.8-flash-tts/<voice>/` | 25 clips per voice, one per line of the scene: 750 in all. MP3, 64 kbps, mono. |
+| `data/the-importance-of-being-earnest/gemini-3.8-flash-tts.json` | The scene's lines, with role and part, and the starting cast. |
+| `texts/the-importance-of-being-earnest-act-1-excerpts.txt` | The scene as recorded. |
 
 ## How the recordings were made
 
-- **Text**: Edward Lear, "The Owl and the Pussy-Cat" (1871), public domain.
 - **Model**: `google/gemini-3.8-flash-tts`, all 30 core voices, rendered on 2026-12-17.
 - **Conditions**: the same text for every voice, no instructions about tone or pace,
-  and one take per voice. Nothing was re-rendered or selected.
+  and one take. Nothing was re-rendered or selected.
+- **The poem**: Edward Lear, "The Owl and the Pussy-Cat" (1871), public domain. Each
+  voice read it whole, in one recording.
+- **The scene**: two stretches of Act I of Oscar Wilde's "The Importance of Being
+  Earnest" (1895), public domain, from the
+  [Standard Ebooks edition](https://standardebooks.org/ebooks/oscar-wilde/the-importance-of-being-earnest),
+  with stage directions removed. Each line was recorded on its own in each voice.
+  That allows any cast, and it means no voice heard the line it answers. A voice can
+  also sound a little different from one line to the next.
 
 All of these voices are synthetic. No person recorded them.
+
+## The colors
+
+Each voice has one color, assigned in order of pitch: purple for the lowest, through
+pink, orange and lime, to green and cyan for the highest. A color marks whose voice
+is speaking and means nothing else.
 
 ## What the numbers mean, and their limits
 

@@ -1,0 +1,197 @@
+{
+ "title": "The Importance of Being Earnest",
+ "by": "Oscar Wilde, 1895",
+ "edition": "Standard Ebooks, Act I; stage directions removed",
+ "model": "google/gemini-3.8-flash-tts",
+ "provider_route": "OpenRouter",
+ "conditions": "each line rendered on its own; same text for every voice; no instructions; one take",
+ "voices": [
+  "Zephyr",
+  "Puck",
+  "Charon",
+  "Kore",
+  "Fenrir",
+  "Leda",
+  "Orus",
+  "Aoede",
+  "Callirrhoe",
+  "Autonoe",
+  "Enceladus",
+  "Iapetus",
+  "Umbriel",
+  "Algieba",
+  "Despina",
+  "Erinome",
+  "Algenib",
+  "Rasalgethi",
+  "Laomedeia",
+  "Achernar",
+  "Alnilam",
+  "Schedar",
+  "Gacrux",
+  "Pulcherrima",
+  "Achird",
+  "Zubenelgenubi",
+  "Vindemiatrix",
+  "Sadachbia",
+  "Sadaltager",
+  "Sulafat"
+ ],
+ "cast": {
+  "Jack": "Charon",
+  "Gwendolen": "Aoede",
+  "Lady Bracknell": "Gacrux"
+ },
+ "lines": [
+  {
+   "part": "The proposal, interrupted",
+   "role": "Jack",
+   "text": "Gwendolen, will you marry me?",
+   "n": 1
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Gwendolen",
+   "text": "Of course I will, darling. How long you have been about it! I am afraid you have had very little experience in how to propose.",
+   "n": 2
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Jack",
+   "text": "My own one, I have never loved anyone in the world but you.",
+   "n": 3
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Gwendolen",
+   "text": "Yes, but men often propose for practice. I know my brother Gerald does. All my girlfriends tell me so. What wonderfully blue eyes you have, Ernest! They are quite, quite, blue. I hope you will always look at me just like that, especially when there are other people present.",
+   "n": 4
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Lady Bracknell",
+   "text": "Mr. Worthing! Rise, sir, from this semi-recumbent posture. It is most indecorous.",
+   "n": 5
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Gwendolen",
+   "text": "Mamma! I must beg you to retire. This is no place for you. Besides, Mr. Worthing has not quite finished yet.",
+   "n": 6
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Lady Bracknell",
+   "text": "Finished what, may I ask?",
+   "n": 7
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Gwendolen",
+   "text": "I am engaged to Mr. Worthing, mamma.",
+   "n": 8
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Lady Bracknell",
+   "text": "Pardon me, you are not engaged to anyone. When you do become engaged to someone, I, or your father, should his health permit him, will inform you of the fact. An engagement should come on a young girl as a surprise, pleasant or unpleasant, as the case may be. It is hardly a matter that she could be allowed to arrange for herself … And now I have a few questions to put to you, Mr. Worthing. While I am making these inquiries, you, Gwendolen, will wait for me below in the carriage.",
+   "n": 9
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Gwendolen",
+   "text": "Mamma!",
+   "n": 10
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Lady Bracknell",
+   "text": "In the carriage, Gwendolen! Gwendolen, the carriage!",
+   "n": 11
+  },
+  {
+   "part": "The proposal, interrupted",
+   "role": "Gwendolen",
+   "text": "Yes, mamma.",
+   "n": 12
+  },
+  {
+   "part": "The handbag",
+   "role": "Jack",
+   "text": "I have lost both my parents.",
+   "n": 13
+  },
+  {
+   "part": "The handbag",
+   "role": "Lady Bracknell",
+   "text": "To lose one parent, Mr. Worthing, may be regarded as a misfortune; to lose both looks like carelessness. Who was your father? He was evidently a man of some wealth. Was he born in what the Radical papers call the purple of commerce, or did he rise from the ranks of the aristocracy?",
+   "n": 14
+  },
+  {
+   "part": "The handbag",
+   "role": "Jack",
+   "text": "I am afraid I really don’t know. The fact is, Lady Bracknell, I said I had lost my parents. It would be nearer the truth to say that my parents seem to have lost me … I don’t actually know who I am by birth. I was … well, I was found.",
+   "n": 15
+  },
+  {
+   "part": "The handbag",
+   "role": "Lady Bracknell",
+   "text": "Found!",
+   "n": 16
+  },
+  {
+   "part": "The handbag",
+   "role": "Jack",
+   "text": "The late Mr. Thomas Cardew, an old gentleman of a very charitable and kindly disposition, found me, and gave me the name of Worthing, because he happened to have a first-class ticket for Worthing in his pocket at the time. Worthing is a place in Sussex. It is a seaside resort.",
+   "n": 17
+  },
+  {
+   "part": "The handbag",
+   "role": "Lady Bracknell",
+   "text": "Where did the charitable gentleman who had a first-class ticket for this seaside resort find you?",
+   "n": 18
+  },
+  {
+   "part": "The handbag",
+   "role": "Jack",
+   "text": "In a handbag.",
+   "n": 19
+  },
+  {
+   "part": "The handbag",
+   "role": "Lady Bracknell",
+   "text": "A handbag?",
+   "n": 20
+  },
+  {
+   "part": "The handbag",
+   "role": "Jack",
+   "text": "Yes, Lady Bracknell. I was in a handbag—a somewhat large, black leather handbag, with handles to it—an ordinary handbag in fact.",
+   "n": 21
+  },
+  {
+   "part": "The handbag",
+   "role": "Lady Bracknell",
+   "text": "In what locality did this Mr. James, or Thomas, Cardew come across this ordinary handbag?",
+   "n": 22
+  },
+  {
+   "part": "The handbag",
+   "role": "Jack",
+   "text": "In the cloakroom at Victoria Station. It was given to him in mistake for his own.",
+   "n": 23
+  },
+  {
+   "part": "The handbag",
+   "role": "Lady Bracknell",
+   "text": "The cloakroom at Victoria Station?",
+   "n": 24
+  },
+  {
+   "part": "The handbag",
+   "role": "Jack",
+   "text": "Yes. The Brighton line.",
+   "n": 25
+  }
+ ]
+}

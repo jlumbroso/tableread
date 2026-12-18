@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Table Read — the same text in every synthetic voice</title>
-<meta name="description" content="Every Gemini TTS voice, compared on one text. Switch voices without losing your place.">
+<meta name="description" content="Every Gemini TTS voice, compared on one text. Switch voices without losing your place, or cast three of them in a scene.">
 <style>
-:root{--paper:#f7f4ec;--raised:#fffdf7;--sunk:#efeadd;--ink:#23211c;--soft:#5b5649;--rule:#ddd6c4;--accent:#01696f;--on:#fff;--lamp:#c4a01c;--wash:#f0e8cf;
+:root{--paper:#f7f4ec;--raised:#fffdf7;--sunk:#efeadd;--ink:#23211c;--soft:#5b5649;--rule:#ddd6c4;--accent:#6c2bd9;--on:#fff;--wash:#ece4f7;
  --serif:'Iowan Old Style','Charter','Palatino Linotype','Book Antiqua',Georgia,serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-@media(prefers-color-scheme:dark){:root{--paper:#17171a;--raised:#1f1f23;--sunk:#121214;--ink:#ebe6da;--soft:#b3ad9f;--rule:#34333a;--accent:#4fb3b8;--on:#0d1a1b;--lamp:#e2bd3a;--wash:#2b2718;color-scheme:dark}}
+@media(prefers-color-scheme:dark){:root{--paper:#131019;--raised:#1c1825;--sunk:#0e0b13;--ink:#ece8f2;--soft:#b3acc0;--rule:#352f42;--accent:#a78bfa;--on:#131019;--wash:#261f38;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
 button,textarea,select,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -13,41 +13,68 @@ button,textarea,select,input{font:inherit;color:inherit}button{cursor:pointer}
 a{color:var(--accent)}
 main{max-width:1120px;margin:0 auto;padding:0 20px 5rem}
 h1{font:600 clamp(1.9rem,5vw,2.7rem)/1.12 var(--serif);margin:2.6rem 0 .5rem;text-wrap:balance}
-.lede{font-size:1.14rem;max-width:60ch;margin:.4rem 0}.soft{color:var(--soft)}.small{font-size:.9rem}
+.lede{font-size:1.14rem;max-width:60ch;margin:.4rem 0}.soft{color:var(--soft)}
 h2{font:600 1.25rem/1.25 var(--serif);margin:3rem 0 .4rem}
 p{max-width:68ch}
+.tabs{display:flex;gap:.4rem;margin:1.6rem 0 0;border-bottom:2px solid var(--ink)}
+.tabs button{border:2px solid transparent;border-bottom:0;background:none;padding:.6rem 1rem;min-height:46px;font-weight:600;border-radius:8px 8px 0 0;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
 .btn{border:1px solid var(--rule);background:var(--raised);border-radius:8px;padding:.45rem .85rem;min-height:40px}.btn:hover{border-color:var(--ink)}
-.ctl{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);padding:.6rem 0;margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.94rem}
-.ctl select{min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--raised);padding:0 .4rem}.ctl .now{font-weight:600;min-width:9.5rem}
+.btn.go{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600;min-width:5.4rem}
+.ctl{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.94rem}
+select{min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--raised);padding:0 .4rem;max-width:100%}.ctl .now{font-weight:600;min-width:9.5rem}
 .cols{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:2rem;align-items:start;margin-top:1.2rem}
 .poem{position:sticky;top:5.2rem;background:var(--raised);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.2rem 1.4rem;max-height:calc(100dvh - 6.4rem);overflow-y:auto}
 .poem h2{margin:0 0 .1rem}.poem .by{color:var(--soft);margin:0 0 .9rem;font-size:.92rem}
-.poem button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:.06rem .5rem;font:1.06rem/1.5 var(--serif)}
-.poem button:hover{background:var(--sunk)}.poem button.on{background:var(--wash);border-left-color:var(--lamp)}.poem .gap{height:.9rem}
+.poem button{display:block;width:100%;text-align:left;background:none;border:0;border-left:5px solid transparent;padding:.06rem .5rem;font:1.06rem/1.5 var(--serif)}
+.poem button:hover{background:var(--sunk)}.poem button.on{background:color-mix(in oklab,var(--c,var(--accent)) 22%,var(--raised));border-left-color:var(--c,var(--accent))}.poem .gap{height:.9rem}
 .vs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.vs li{display:grid;grid-template-columns:44px minmax(8.5rem,1fr) minmax(0,2fr) 44px;gap:.2rem .8rem;align-items:center;border-bottom:1px solid var(--rule);padding:.4rem .3rem}
-.vs li.on{background:var(--wash)}
-.vs .pl,.vs .st{width:44px;height:44px;border:1px solid var(--rule);background:var(--raised);display:grid;place-items:center}.vs .pl{border-radius:50%;color:var(--accent)}.vs .st{border-radius:8px;font-size:1.15rem}.vs .st[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
-.vs b{display:block;font-size:1.02rem}.vs .a{color:var(--soft);font-size:.86rem;font-variant-numeric:tabular-nums}
+.vs li{display:grid;grid-template-columns:44px minmax(8.5rem,1fr) minmax(0,2fr) 44px;gap:.2rem .8rem;align-items:center;border-bottom:1px solid var(--rule);border-left:6px solid var(--c);padding:.4rem .3rem .4rem .6rem}
+.vs li.on{background:color-mix(in oklab,var(--c) 20%,var(--raised))}
+.vs .pl,.vs .st{width:44px;height:44px;border:1px solid var(--rule);background:var(--raised);display:grid;place-items:center}.vs .pl{border-radius:50%}.vs .st{border-radius:8px;font-size:1.15rem}.vs .st[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vs b{display:block;font-size:1.02rem}.a{color:var(--soft);font-size:.86rem;font-variant-numeric:tabular-nums}
 textarea{width:100%;min-height:40px;border:1px solid var(--rule);background:var(--raised);border-radius:8px;padding:.4rem .55rem;resize:vertical;font-size:.92rem;line-height:1.4;field-sizing:content}
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.2rem 0 .4rem}
+.role{border:1px solid var(--rule);border-top:8px solid var(--c);border-radius:8px;background:var(--raised);padding:.7rem .8rem .8rem;display:grid;gap:.35rem}
+.role b{font:600 1.1rem/1.2 var(--serif)}.role select{width:100%}
+.script{max-width:46rem;margin-top:.6rem}.script h3{font:600 1.05rem/1.3 var(--sans);margin:1.6rem 0 .5rem;color:var(--soft)}
+.ln{display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem 1rem;width:100%;text-align:left;border:0;border-left:6px solid var(--c);border-radius:0 8px 8px 0;background:color-mix(in oklab,var(--c) 11%,var(--raised));padding:.55rem .8rem;margin:.3rem 0}
+.ln .who b{display:block;font-size:.92rem}.ln .tx{font:1.1rem/1.5 var(--serif)}
+.ln.on{background:color-mix(in oklab,var(--c) 34%,var(--raised));box-shadow:0 0 0 2px var(--ink)}
 footer{border-top:1px solid var(--rule);margin-top:3.5rem;padding-top:1.2rem;color:var(--soft);font-size:.92rem}
-@media(max-width:860px){.cols{grid-template-columns:1fr}.poem{position:static;max-height:19rem}.vs li{grid-template-columns:44px 1fr 44px}.vs textarea{grid-column:1/-1;grid-row:2}}
+[hidden]{display:none!important}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.poem{position:static;max-height:19rem}.vs li{grid-template-columns:44px 1fr 44px}.vs textarea{grid-column:1/-1;grid-row:2}.cast{grid-template-columns:1fr}.ln{grid-template-columns:1fr}.ln .who b{display:inline;margin-right:.5rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body><main>
 <h1>Table Read</h1>
 <p class="lede">The same text in every synthetic voice.</p>
-<p class="lede soft">Every core Gemini TTS voice, compared on one text. Press play on a voice, then on another: it takes over at the same place. Or pick a line and hear it in every voice in turn.</p>
-<div class="ctl"><button class="btn" id="pp">Play</button><span class="now" id="now" role="status"></span><button class="btn" id="tour">Hear this line in every voice</button>
-<label>Order <select id="sort"><option value="listed">as the provider lists them</option><option value="low">low to high</option><option value="slow">slow to fast</option><option value="style">by style word</option></select></label><label><input type="checkbox" id="only"> Only the ones I starred</label></div>
-<div class="cols"><div class="poem" id="poem"></div><ul class="vs" id="vs"></ul></div>
+<p class="lede soft">Every core Gemini TTS voice, compared on one text. Hear one voice at a time, or cast three of them in a scene and recast as it plays.</p>
+<div class="tabs" role="tablist" aria-label="What to listen to"><button role="tab" id="t-poem" aria-controls="p-poem" aria-selected="true">One voice: a poem</button><button role="tab" id="t-scene" aria-controls="p-scene" aria-selected="false" tabindex="-1">Three voices: a scene</button></div>
 
-<h2>How these were made</h2>
-<p>Each of the <span id="n"></span> voices read Edward Lear’s “The Owl and the Pussy-Cat” (1871, public domain) once. Every voice got the same text and no directions about tone or pace. Nothing was re-recorded or picked from several takes, so what you hear is each voice’s first reading. One take can’t show how much a voice varies from one reading to the next.</p>
-<p>All of these voices are synthetic. No person recorded them. Model: <code id="model"></code>, rendered in December 2026.</p>
-<h2>How to read the numbers</h2>
-<p>The style word beside each voice is the provider’s own. <strong>Pitch</strong> is the middle of what we measured in the recording. <strong>Pace</strong> is words per minute over the whole reading. Line positions come from an automatic transcription of each recording, matched to the poem; a few are estimated, so a switch can land a syllable early or late.</p>
-<p>Stars and notes stay in your browser. <button class="btn" id="down">Save my notes as a file</button> <span id="say" class="soft" role="status"></span></p>
+<section id="p-poem" role="tabpanel" aria-labelledby="t-poem">
+<div class="ctl"><button class="btn go" id="pp">Play</button><span class="now" id="now" role="status"></span><button class="btn" id="tour">Hear this line in every voice</button>
+<label>Order <select id="sort"><option value="listed">as the provider lists them</option><option value="low">low to high</option><option value="slow">slow to fast</option><option value="style">by style word</option></select></label><label><input type="checkbox" id="only"> Only the ones I starred</label></div>
+<p class="soft">Press play on a voice, then on another: it takes over at the same place. Or pick a line and hear it in every voice in turn.</p>
+<div class="cols"><div class="poem" id="poem"></div><ul class="vs" id="vs"></ul></div>
+<h2>How the poem was recorded</h2>
+<p>Each of the <span class="n"></span> voices read Edward Lear’s “The Owl and the Pussy-Cat” (1871, public domain) once, from start to finish. Every voice got the same text and no directions about tone or pace. Nothing was re-recorded or picked from several takes. One take can’t show how much a voice varies from one reading to the next.</p>
+<p><strong>Pitch</strong> is the middle of what we measured in each recording. <strong>Pace</strong> is words per minute over the whole reading. Line positions come from an automatic transcription matched to the poem; a few are estimated, so a switch can land a syllable early or late.</p>
+</section>
+
+<section id="p-scene" role="tabpanel" aria-labelledby="t-scene" hidden>
+<div class="ctl"><button class="btn go" id="sp">Play</button><span class="now" id="snow" role="status"></span><button class="btn" id="top">From the top</button><button class="btn" id="shuf">Shuffle the cast</button></div>
+<p class="soft">Choose a voice for each role, then play. Change any voice while the scene runs: if that character is speaking, the new voice finishes the line.</p>
+<div class="cast" id="cast"></div>
+<div class="script" id="script"></div>
+<h2>How the scene was recorded</h2>
+<p>Two stretches of Act I of Oscar Wilde’s “The Importance of Being Earnest” (1895, public domain; text from the Standard Ebooks edition, with stage directions removed). Every line was recorded on its own, once, in each of the <span class="n"></span> voices, with no directions about tone.</p>
+<p>That is what lets you put any voice in any role. It also means no voice ever heard the line it is answering. An actor shapes a reply to what was just said; when Lady Bracknell repeats “A handbag?”, these recordings have no idea what she is repeating. Listen for that: it is the thing a voice can’t do alone.</p>
+</section>
+
+<h2>The colors</h2>
+<p>Each voice has its own color, running from purple for the lowest voices through pink and orange to green and cyan for the highest. The color marks whose voice is speaking. It doesn’t describe the voice in any other way, and the style word beside each name is the provider’s own.</p>
+<p>All of these voices are synthetic. No person recorded them. Model: <code id="model"></code>, rendered in December 2026. Stars and notes stay in your browser. <button class="btn" id="down">Save my notes as a file</button> <span id="say" class="soft" role="status"></span></p>
 <h2>Use it</h2>
 <p>Everything here is free to reuse with credit, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The recordings, texts and timings are in <a href="https://github.com/jlumbroso/tableread">the repository</a>. Please don’t use the recordings to imitate these voices or to train speech models; the provider’s terms don’t allow that, and it isn’t what this page is for.</p>
 <footer>Made by Jérémie Lumbroso and the Workprint crew. Powered by <a href="https://workprint.fm">workprint.fm</a>, where papers become conversations you can check. Gemini is a trademark of Google LLC; this page isn’t affiliated with or endorsed by Google.</footer>
@@ -55,33 +82,64 @@ footer{border-top:1px solid var(--rule);margin-top:3.5rem;padding-top:1.2rem;col
 <!--DATA-->
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEY='tableread-notes-v1',LINES=V.poem.flat(),WORDS=LINES.join(' ').split(/[\s-]+/).length;
+const KEY='tableread-notes-v1',P=V.poem,S=V.scene,LINES=P.lines.flat(),WORDS=LINES.join(' ').split(/[\s-]+/).length,BY=Object.fromEntries(V.voices.map(v=>[v.voice,v]));
 let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},A=n=>st[n]=st[n]||{};
-const snd={};function audio(v){if(!snd[v.voice]){const a=new Audio(V.audio+v.voice.toLowerCase()+'.mp3');a.preload='auto';a.onerror=()=>{$('#now').textContent='That recording didn’t load.';stop();};snd[v.voice]=a;}return snd[v.voice];}
+$$('.n').forEach(x=>x.textContent=V.voices.length);$('#model').textContent=V.model;
+
+/* ---------- one voice: the poem ---------- */
+const snd={};function audio(v){if(!snd[v.voice]){const a=new Audio(P.audio+v.voice.toLowerCase()+'.mp3');a.preload='auto';a.onerror=()=>{$('#now').textContent='That recording didn’t load.';stop();};snd[v.voice]=a;}return snd[v.voice];}
 let cur=null,line=0,touring=null,raf=0,shownLine=-1;
 const end=(v,l)=>l+1<LINES.length?v.line_starts[l+1]:v.duration_sec,lineAt=(v,t)=>Math.max(0,v.line_starts.findLastIndex(s=>s<=t+.02));
-const playing=()=>cur&&!audio(cur).paused;
+const playing=()=>!!cur&&!audio(cur).paused;
 function stop(){cancelAnimationFrame(raf);if(cur)audio(cur).pause();touring=null;paint();}
 /* A new voice takes over at the same share of the same line, because every voice has its own pace. */
 function take(v){let l=line,f=0;if(cur){const t=audio(cur).currentTime;if(playing()){l=lineAt(cur,t);f=Math.min(.98,Math.max(0,(t-cur.line_starts[l])/(end(cur,l)-cur.line_starts[l])));}audio(cur).pause();}cur=v;go(l,f);}
 function go(l,f=0){line=l;const a=audio(cur),t=Math.max(0,cur.line_starts[l]-(f?0:.06)+f*(end(cur,l)-cur.line_starts[l])),start=()=>{a.currentTime=t;a.play().catch(()=>{});cancelAnimationFrame(raf);tick();paint();};a.readyState?start():(a.onloadedmetadata=start,a.load());}
 function tick(){const a=audio(cur);if(touring){if(a.currentTime>=end(cur,touring.line)-.07||a.ended){a.pause();touring.i++;if(touring.i>=touring.list.length){stop();return;}cur=touring.list[touring.i];go(touring.line);return;}}else{line=lineAt(cur,a.currentTime);if(a.ended){paint();return;}}
   if(line!==shownLine)paint();raf=requestAnimationFrame(tick);}
-function paint(){shownLine=line;$$('#poem button').forEach((b,i)=>{b.classList.toggle('on',i===line);b.setAttribute('aria-current',String(i===line));});
+function paint(){shownLine=line;$('#poem').style.setProperty('--c',cur?cur.color:'');$$('#poem button').forEach((b,i)=>{b.classList.toggle('on',i===line);b.setAttribute('aria-current',String(i===line));});
   $$('#vs li[data-v]').forEach(li=>{const on=!!cur&&li.dataset.v===cur.voice;li.classList.toggle('on',on);li.querySelector('path').setAttribute('d',on&&playing()?'M5 3h4v14H5zM11 3h4v14h-4z':'M5 2.5 17 10 5 17.5z');li.querySelector('.pl').setAttribute('aria-label',(on&&playing()?'Pause ':'Play ')+li.dataset.v);});
   $('#pp').textContent=playing()?'Pause':'Play';$('#now').textContent=cur?cur.voice+', '+cur.style.toLowerCase():'';$('#tour').textContent=touring?'Stop the round':'Hear this line in every voice';}
 function order(){const v=[...V.voices],k=$('#sort').value;if(k==='low')v.sort((a,b)=>a.pitch_hz-b.pitch_hz);if(k==='slow')v.sort((a,b)=>b.duration_sec-a.duration_sec);if(k==='style')v.sort((a,b)=>a.style.localeCompare(b.style)||a.pitch_hz-b.pitch_hz);return $('#only').checked?v.filter(x=>st[x.voice]?.starred):v;}
-function list(){$('#vs').innerHTML=order().map(v=>{const a=st[v.voice]||{};return `<li data-v="${v.voice}"><button class="pl" aria-label="Play ${v.voice}"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5z"/></svg></button><div><b>${v.voice}</b><span class="a">${v.style}, ${v.pitch_hz} Hz, ${Math.round(WORDS/v.duration_sec*60)} words a minute</span></div><textarea rows="1" aria-label="Your note on ${v.voice}" placeholder="What do you hear?">${esc(a.note||'')}</textarea><button class="st" aria-pressed="${!!a.starred}" aria-label="Star ${v.voice}">★</button></li>`;}).join('')||'<li style="display:block;padding:1rem">Nothing starred yet. Use the star beside a voice.</li>';paint();}
-let n=0;$('#poem').innerHTML=`<h2>${esc(V.title)}</h2><p class="by">${esc(V.by)}</p>`+V.poem.map(s=>s.map(l=>`<button data-l="${n++}">${esc(l)}</button>`).join('')).join('<div class="gap"></div>');
+function list(){$('#vs').innerHTML=order().map(v=>{const a=st[v.voice]||{};return `<li data-v="${v.voice}" style="--c:${v.color}"><button class="pl" aria-label="Play ${v.voice}"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5z"/></svg></button><div><b>${v.voice}</b><span class="a">${v.style}, ${v.pitch_hz} Hz, ${Math.round(WORDS/v.duration_sec*60)} words a minute</span></div><textarea rows="1" aria-label="Your note on ${v.voice}" placeholder="What do you hear?">${esc(a.note||'')}</textarea><button class="st" aria-pressed="${!!a.starred}" aria-label="Star ${v.voice}">★</button></li>`;}).join('')||'<li style="display:block;padding:1rem;border-left:0">Nothing starred yet. Use the star beside a voice.</li>';paint();}
+let n=0;$('#poem').innerHTML=`<h2>${esc(P.title)}</h2><p class="by">${esc(P.by)}</p>`+P.lines.map(s=>s.map(l=>`<button data-l="${n++}">${esc(l)}</button>`).join('')).join('<div class="gap"></div>');
 $('#poem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;touring=null;const was=playing();line=+b.dataset.l;if(cur)audio(cur).pause();if(was)go(line);else{if(cur&&audio(cur).readyState)audio(cur).currentTime=cur.line_starts[line];paint();}});
-$('#vs').addEventListener('click',e=>{const li=e.target.closest('li[data-v]');if(!li)return;const v=V.voices.find(x=>x.voice===li.dataset.v);if(e.target.closest('.pl')){touring=null;if(cur===v&&playing())stop();else if(cur===v)go(line);else take(v);}
+$('#vs').addEventListener('click',e=>{const li=e.target.closest('li[data-v]');if(!li)return;const v=BY[li.dataset.v];if(e.target.closest('.pl')){touring=null;if(cur===v&&playing())stop();else if(cur===v)go(line);else take(v);}
   const s=e.target.closest('.st');if(s){A(v.voice).starred=!A(v.voice).starred;s.setAttribute('aria-pressed',String(A(v.voice).starred));save();}});
 $('#vs').addEventListener('input',e=>{const li=e.target.closest('li[data-v]');if(li&&e.target.matches('textarea')){A(li.dataset.v).note=e.target.value;save();}});
 $('#pp').onclick=()=>{if(playing())stop();else{if(!cur)cur=order()[0]||V.voices[0];go(line);}};
 $('#tour').onclick=()=>{if(touring)return stop();const l=order();if(!l.length)return;if(cur)audio(cur).pause();touring={line,list:l,i:0};cur=l[0];go(line);};
 $('#sort').onchange=list;$('#only').onchange=list;
-$('#down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({text:V.title,model:V.model,saved:new Date().toISOString(),notes:st},null,2)],{type:'application/json'}));a.download='tableread-notes.json';a.click();$('#say').textContent='Saved tableread-notes.json.';};
-$('#n').textContent=V.voices.length;$('#model').textContent=V.model;list();
+
+/* ---------- three voices: the scene. Every line is its own recording, so any voice can take any role. ---------- */
+const ROLES=[...new Set(S.lines.map(l=>l.role))],clips={};
+let cast=Object.assign({},S.cast,st.cast||{}),sl=0,sa=null,sOn=false,sTimer=0;
+ROLES.forEach(r=>{if(!BY[cast[r]])cast[r]=S.cast[r];});
+function clip(voice,n){const k=voice+n;if(!clips[k]){const a=new Audio(S.audio+voice.toLowerCase()+'/'+String(n).padStart(2,'0')+'.mp3');a.preload='auto';a.onerror=()=>{$('#snow').textContent='That recording didn’t load.';sStop();};clips[k]=a;}return clips[k];}
+function sStop(){clearTimeout(sTimer);if(sa){sa.onended=null;sa.pause();}sOn=false;sPaint();}
+function sPlay(i,frac=0){clearTimeout(sTimer);if(sa){sa.onended=null;sa.pause();}sl=i;sOn=true;const l=S.lines[i],a=sa=clip(cast[l.role],l.n);
+  a.onended=()=>{if(sa!==a)return;if(i+1>=S.lines.length){sOn=false;sl=0;sPaint();return;}sTimer=setTimeout(()=>sPlay(i+1),S.lines[i+1].part!==l.part?900:230);};
+  const start=()=>{if(sa!==a||!sOn)return;a.currentTime=frac*(a.duration||0);a.play().catch(()=>{});};a.readyState?start():(a.onloadedmetadata=start,a.load());
+  if(S.lines[i+1])clip(cast[S.lines[i+1].role],S.lines[i+1].n);sPaint();
+  const el=$(`.ln[data-i="${i}"]`),r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+function sPaint(){$$('.ln').forEach((b,i)=>{const l=S.lines[i],v=BY[cast[l.role]];b.style.setProperty('--c',v.color);b.querySelector('.a').textContent=v.voice;b.classList.toggle('on',i===sl&&(sOn||(sa&&sa.currentTime>0)));b.setAttribute('aria-current',String(i===sl&&sOn));});
+  $$('.role').forEach(c=>{const v=BY[cast[c.dataset.r]];c.style.setProperty('--c',v.color);c.querySelector('select').value=v.voice;c.querySelector('.a').textContent=v.style+', '+v.pitch_hz+' Hz';});
+  $('#sp').textContent=sOn?'Pause':'Play';$('#snow').textContent=sOn?S.lines[sl].role+': '+cast[S.lines[sl].role]:'';}
+/* Recasting mid-line: the new voice picks up at the same share of the line. */
+function recast(role,voice){const mid=sOn&&sa&&S.lines[sl].role===role&&!sa.ended,frac=mid&&sa.duration?Math.min(.97,sa.currentTime/sa.duration):0;cast[role]=voice;st.cast=cast;save();if(mid)sPlay(sl,frac);else sPaint();}
+$('#cast').innerHTML=ROLES.map(r=>`<div class="role" data-r="${esc(r)}"><b>${esc(r)}</b><select aria-label="Voice for ${esc(r)}">${V.voices.map(v=>`<option value="${v.voice}">${v.voice} — ${v.style}</option>`).join('')}</select><span class="a"></span></div>`).join('');
+let part='';$('#script').innerHTML=S.lines.map((l,i)=>(l.part!==part?`<h3>${esc(part=l.part)}</h3>`:'')+`<button class="ln" data-i="${i}"><span class="who"><b>${esc(l.role)}</b><span class="a"></span></span><span class="tx">${esc(l.text)}</span></button>`).join('');
+$('#cast').addEventListener('change',e=>{const c=e.target.closest('.role');if(c)recast(c.dataset.r,e.target.value);});
+$('#script').addEventListener('click',e=>{const b=e.target.closest('.ln');if(b)sPlay(+b.dataset.i);});
+$('#sp').onclick=()=>{if(sOn){clearTimeout(sTimer);sa&&sa.pause();sOn=false;sPaint();}else if(sa&&sa.currentTime>0&&!sa.ended&&sa===clip(cast[S.lines[sl].role],S.lines[sl].n)){sOn=true;sa.play().catch(()=>{});sPaint();}else sPlay(sl);};
+$('#top').onclick=()=>sPlay(0);
+$('#shuf').onclick=()=>{const pool=[...V.voices].sort(()=>Math.random()-.5);ROLES.forEach((r,i)=>recast(r,pool[i].voice));};
+
+/* ---------- tabs ---------- */
+function show(which,focus){['poem','scene'].forEach(k=>{const on=k===which,t=$('#t-'+k);t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('#p-'+k).hidden=!on;if(on&&focus)t.focus();});stop();sStop();if(location.hash.slice(1)!==which)history.replaceState(null,'','#'+which);}
+$$('.tabs button').forEach(t=>{t.onclick=()=>show(t.id.slice(2));t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(t.id==='t-poem'?'scene':'poem',true);}};});
+$('#down').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({model:V.model,saved:new Date().toISOString(),cast,notes:Object.fromEntries(Object.entries(st).filter(([k])=>k!=='cast'))},null,2)],{type:'application/json'}));a.download='tableread-notes.json';a.click();$('#say').textContent='Saved tableread-notes.json.';};
+list();sPaint();show(location.hash==='#scene'?'scene':'poem');
 </script>
 </body></html>
