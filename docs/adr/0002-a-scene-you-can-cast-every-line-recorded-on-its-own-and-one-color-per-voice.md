@@ -62,7 +62,7 @@ Chosen option: "Record each line on its own, in every voice", because it is the 
 ## Open question
 
 ### QST-JOINT-CASTS: Should a few casts also be recorded together, so the two methods can be compared?
-- Status: unanswered
+- Status: answered
 - Why asking: the page currently shows only voices recorded apart. Hearing one cast both ways would show exactly what recording together adds, which is close to what Workprint claims to do well.
 - Need: yes/no (or override — any shape answers)
 
@@ -73,10 +73,26 @@ Options:
 **Recommendation**: (by galley, claude-fable-5-2, 2026-12-17)
 **A — Add it.** *Rationale*: it turns a caveat into a demonstration, at the cost of a handful of recordings. *Confidence*: 0.7 — because I haven't heard the two versions side by side, so I don't know how audible the difference is. *If wrong*: if the two sound alike, the switch shows nothing and B is right.
 
-**ANS:** (by Jérémie Lumbroso)
-[Fill this in]
+**ANS:** (by Jérémie Lumbroso, 2026-12-17, in conversation; recorded by Galley 5.2)
+"Yes, definitely would record some cast combinations together. Pick a few triplets. If I want to add a few I'll let you know."
 
 ---
+
+## What was added on that answer (2026-12-17)
+
+Five casts were recorded together. The model takes two voices per request, and Workprint's own pipeline keeps a take to seven lines, so the scene is recorded in five stretches (lines 1–4, 5–8, 9–12, 13–18, 19–25), each with two speakers. That covers the three-role part as well, which option A above wrongly said it could not.
+
+| Jack | Gwendolen | Lady Bracknell | Why this cast |
+|---|---|---|---|
+| Charon | Aoede | Gacrux | The page's starting cast, with Workprint's two usual voices |
+| Puck | Leda | Sulafat | Bright and quick voices |
+| Algenib | Zephyr | Kore | A wide spread, from the second-lowest voice to one of the highest |
+| Aoede | Charon | Fenrir | The usual two with their roles exchanged |
+| Charon | Algieba | Schedar | Three low voices close in pitch, the hardest to tell apart |
+
+Each take was transcribed and compared with its lines: between 96% and 100% of words matched, and none needed a second try. Line start times come from that transcription.
+
+In the same change, at Jérémie's request: the voice pickers moved to a column that stays beside the text, and a line's color always follows the voice that plays it. When the speaking character is recast the voice and the color change at once; when another character is recast, that character's lines change color and the line being spoken keeps its own.
 
 ## Links
 

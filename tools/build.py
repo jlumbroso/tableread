@@ -70,11 +70,27 @@ roles = sorted({l["role"] for l in scene["lines"]})
 if sorted(scene["cast"]) != roles or any(v not in names for v in scene["cast"].values()):
     problems.append("scene: the starting cast doesn't match the roles or the voices")
 
+# ---- the scene, recorded together: a few casts, each in stretches of a few lines ----------
+together = json.loads((ROOT / "data" / SCENE / f"{MODEL}.together.json").read_text())
+together_audio = scene_audio + "together/"
+for c in together["casts"]:
+    if sorted(c["cast"]) != roles or any(v not in names for v in c["cast"].values()):
+        problems.append(f"together, {c['id']}: cast doesn't match the roles or the voices")
+    if [n for w in c["windows"] for n in w["lines"]] != [l["n"] for l in scene["lines"]]:
+        problems.append(f"together, {c['id']}: its stretches don't cover the scene's lines in order")
+    for w in c["windows"]:
+        if not (ROOT / together_audio / w["file"]).is_file():
+            problems.append(f"together, {w['file']}: no recording")
+        if len(w["starts"]) != len(w["lines"]) or w["starts"] != sorted(w["starts"]) or w["starts"][-1] >= w["duration_sec"]:
+            problems.append(f"together, {w['file']}: line times missing, out of order or past the end")
+
 page = {"model": poem["model"],
         "voices": [dict({k: v[k] for k in ("voice", "style", "duration_sec", "pitch_hz", "line_starts")}, color=color[v["voice"]]) for v in poem["voices"]],
         "poem": {"title": poem["title"], "by": poem["by"], "audio": poem_audio, "lines": poem["poem"]},
         "scene": {"title": scene["title"], "by": scene["by"], "audio": scene_audio, "cast": scene["cast"],
-                  "lines": [{k: l[k] for k in ("n", "part", "role", "text")} for l in scene["lines"]]}}
+                  "lines": [{k: l[k] for k in ("n", "part", "role", "text")} for l in scene["lines"]],
+                  "together": {"audio": together_audio, "casts": [{"id": c["id"], "cast": c["cast"],
+                      "windows": [{k: w[k] for k in ("file", "lines", "starts", "duration_sec")} for w in c["windows"]]} for c in together["casts"]]}}}
 src = (ROOT / "src" / "page.html").read_text()
 assert src.count("<!--DATA-->") == 1
 html = src.replace("<!--DATA-->", "<script>const V=" + json.dumps(page, ensure_ascii=False).replace("</", "<\\/") + ";</script>")
@@ -85,7 +101,7 @@ if "--check" in sys.argv:
         problems.append("index.html is out of date: run python3 tools/build.py")
     for p in problems[:20]:
         print("✗", p)
-    print(f"{len(names)} voices; poem {lines} lines; scene {len(scene['lines'])} lines, {len(names) * len(scene['lines'])} clips; {len(problems)} problem(s)")
+    print(f"{len(names)} voices; poem {lines} lines; scene {len(scene['lines'])} lines, {len(names) * len(scene['lines'])} clips, {len(together['casts'])} casts together; {len(problems)} problem(s)")
     sys.exit(1 if problems else 0)
 (ROOT / "index.html").write_text(html)
 print("index.html", len(html) // 1024, "KB;", " ".join(color[v["voice"]] for v in by_pitch[:3]), "…", color[by_pitch[-1]["voice"]])

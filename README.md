@@ -23,6 +23,8 @@ and a page with a tab for each:
 | `texts/owl-and-the-pussy-cat.txt` | The text exactly as it was sent to the model. |
 | `audio/the-importance-of-being-earnest/gemini-3.8-flash-tts/<voice>/` | 25 clips per voice, one per line of the scene: 750 in all. MP3, 64 kbps, mono. |
 | `data/the-importance-of-being-earnest/gemini-3.8-flash-tts.json` | The scene's lines, with role and part, and the starting cast. |
+| `audio/the-importance-of-being-earnest/gemini-3.8-flash-tts/together/<cast>/` | Five casts recorded together, in five stretches each. |
+| `data/the-importance-of-being-earnest/gemini-3.8-flash-tts.together.json` | Those casts, with the start time of every line in each stretch. |
 | `texts/the-importance-of-being-earnest-act-1-excerpts.txt` | The scene as recorded. |
 
 ## How the recordings were made
@@ -38,6 +40,9 @@ and a page with a tab for each:
   with stage directions removed. Each line was recorded on its own in each voice.
   That allows any cast, and it means no voice heard the line it answers. A voice can
   also sound a little different from one line to the next.
+- **The scene, together**: five casts were also recorded with the voices in the same
+  take, a few lines at a time, so each reply follows the line before it. The page
+  switches between the two on the same cast.
 
 All of these voices are synthetic. No person recorded them.
 

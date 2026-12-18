@@ -34,16 +34,23 @@ select{min-height:40px;border:1px solid var(--rule);border-radius:8px;background
 .vs .pl,.vs .st{width:44px;height:44px;border:1px solid var(--rule);background:var(--raised);display:grid;place-items:center}.vs .pl{border-radius:50%}.vs .st{border-radius:8px;font-size:1.15rem}.vs .st[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .vs b{display:block;font-size:1.02rem}.a{color:var(--soft);font-size:.86rem;font-variant-numeric:tabular-nums}
 textarea{width:100%;min-height:40px;border:1px solid var(--rule);background:var(--raised);border-radius:8px;padding:.4rem .55rem;resize:vertical;font-size:.92rem;line-height:1.4;field-sizing:content}
-.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.2rem 0 .4rem}
-.role{border:1px solid var(--rule);border-top:8px solid var(--c);border-radius:8px;background:var(--raised);padding:.7rem .8rem .8rem;display:grid;gap:.35rem}
-.role b{font:600 1.1rem/1.2 var(--serif)}.role select{width:100%}
-.script{max-width:46rem;margin-top:.6rem}.script h3{font:600 1.05rem/1.3 var(--sans);margin:1.6rem 0 .5rem;color:var(--soft)}
+.scene{display:grid;grid-template-columns:16.5rem minmax(0,1fr);gap:2rem;align-items:start;margin-top:1rem}
+.side{position:sticky;top:.8rem;display:grid;gap:.7rem;max-height:calc(100dvh - 1.6rem);overflow-y:auto;padding:2px}
+.side .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.side .now{font-weight:600;font-size:.92rem;min-height:1.4em}
+.mode{border:1px solid var(--rule);border-radius:8px;margin:0;padding:.4rem .7rem .6rem;display:grid;gap:.2rem;font-size:.94rem}.mode legend{padding:0 .3rem;color:var(--soft);font-size:.86rem}.mode label{display:flex;gap:.45rem;align-items:center;min-height:32px}
+.cast{display:grid;gap:.6rem}
+.role{border:1px solid var(--rule);border-left:8px solid var(--c);border-radius:8px;background:var(--raised);padding:.55rem .7rem .65rem;display:grid;gap:.3rem}
+.role b{font:600 1.05rem/1.2 var(--serif)}.role select,.side label select{width:100%}.role select:disabled{opacity:1;color:var(--ink);background:var(--sunk)}
+.script{max-width:46rem}.script h3{font:600 1.05rem/1.3 var(--sans);margin:1.6rem 0 .5rem;color:var(--soft)}.script h3:first-child{margin-top:.2rem}
 .ln{display:grid;grid-template-columns:9.5rem 1fr;gap:.2rem 1rem;width:100%;text-align:left;border:0;border-left:6px solid var(--c);border-radius:0 8px 8px 0;background:color-mix(in oklab,var(--c) 11%,var(--raised));padding:.55rem .8rem;margin:.3rem 0}
 .ln .who b{display:block;font-size:.92rem}.ln .tx{font:1.1rem/1.5 var(--serif)}
 .ln.on{background:color-mix(in oklab,var(--c) 34%,var(--raised));box-shadow:0 0 0 2px var(--ink)}
 footer{border-top:1px solid var(--rule);margin-top:3.5rem;padding-top:1.2rem;color:var(--soft);font-size:.92rem}
 [hidden]{display:none!important}
-@media(max-width:860px){.cols{grid-template-columns:1fr}.poem{position:static;max-height:19rem}.vs li{grid-template-columns:44px 1fr 44px}.vs textarea{grid-column:1/-1;grid-row:2}.cast{grid-template-columns:1fr}.ln{grid-template-columns:1fr}.ln .who b{display:inline;margin-right:.5rem}}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.poem{position:static;max-height:19rem}.vs li{grid-template-columns:44px 1fr 44px}.vs textarea{grid-column:1/-1;grid-row:2}.ln{grid-template-columns:1fr}.ln .who b{display:inline;margin-right:.5rem}
+ .scene{grid-template-columns:1fr;gap:.6rem}.side{top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule);padding:.5rem 0 .6rem;gap:.45rem;max-height:none}
+ .cast{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.role{padding:.3rem .35rem .4rem;border-left-width:5px}.role b{font-size:.82rem}.role .a{display:none}.role select{font-size:.82rem;min-height:36px;padding:0 .1rem}
+ .mode{display:flex;flex-wrap:wrap;gap:0 1rem;padding:.1rem .6rem .2rem}.side .now{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body><main>
@@ -63,13 +70,22 @@ footer{border-top:1px solid var(--rule);margin-top:3.5rem;padding-top:1.2rem;col
 </section>
 
 <section id="p-scene" role="tabpanel" aria-labelledby="t-scene" hidden>
-<div class="ctl"><button class="btn go" id="sp">Play</button><span class="now" id="snow" role="status"></span><button class="btn" id="top">From the top</button><button class="btn" id="shuf">Shuffle the cast</button></div>
-<p class="soft">Choose a voice for each role, then play. Change any voice while the scene runs: if that character is speaking, the new voice finishes the line.</p>
+<p class="soft">Choose a voice for each role, then play. Change any voice while the scene runs: if that character is speaking, the new voice finishes the line, and the line takes its color.</p>
+<div class="scene">
+<aside class="side" aria-label="Cast and controls">
+<div class="row"><button class="btn go" id="sp">Play</button><button class="btn" id="top">From the top</button></div>
+<span class="now" id="snow" role="status"></span>
+<fieldset class="mode"><legend>Recorded</legend><label><input type="radio" name="mode" value="apart" checked> apart: any cast</label><label><input type="radio" name="mode" value="together"> together: <span id="tn"></span> casts</label></fieldset>
+<label id="tpick" hidden>Cast <select id="tcast"></select></label>
 <div class="cast" id="cast"></div>
+<button class="btn" id="shuf">Shuffle the cast</button>
+</aside>
 <div class="script" id="script"></div>
+</div>
 <h2>How the scene was recorded</h2>
-<p>Two stretches of Act I of Oscar Wilde’s “The Importance of Being Earnest” (1895, public domain; text from the Standard Ebooks edition, with stage directions removed). Every line was recorded on its own, once, in each of the <span class="n"></span> voices, with no directions about tone.</p>
-<p>That is what lets you put any voice in any role. It also means no voice ever heard the line it is answering. An actor shapes a reply to what was just said; when Lady Bracknell repeats “A handbag?”, these recordings have no idea what she is repeating. Listen for that: it is the thing a voice can’t do alone.</p>
+<p>Two stretches of Act I of Oscar Wilde’s “The Importance of Being Earnest” (1895, public domain; text from the Standard Ebooks edition, with stage directions removed). No voice was given directions about tone.</p>
+<p><strong>Apart.</strong> Every line was recorded on its own, once, in each of the <span class="n"></span> voices. That is what lets you put any voice in any role. It also means no voice heard the line it is answering. When Lady Bracknell repeats “A handbag?”, that recording has no idea what she is repeating.</p>
+<p><strong>Together.</strong> For <span class="tn2"></span> casts, the voices were recorded in the same take, a few lines at a time, so each reply is shaped by the line before it. The model takes two voices at once, so the scene was recorded in five stretches. Switch between the two settings on the same cast and listen to the short lines: that difference is what a voice can’t do alone.</p>
 </section>
 
 <h2>The colors</h2>
@@ -112,29 +128,51 @@ $('#pp').onclick=()=>{if(playing())stop();else{if(!cur)cur=order()[0]||V.voices[
 $('#tour').onclick=()=>{if(touring)return stop();const l=order();if(!l.length)return;if(cur)audio(cur).pause();touring={line,list:l,i:0};cur=l[0];go(line);};
 $('#sort').onchange=list;$('#only').onchange=list;
 
-/* ---------- three voices: the scene. Every line is its own recording, so any voice can take any role. ---------- */
-const ROLES=[...new Set(S.lines.map(l=>l.role))],clips={};
-let cast=Object.assign({},S.cast,st.cast||{}),sl=0,sa=null,sOn=false,sTimer=0;
+/* ---------- three voices: the scene ----------
+   Apart: every line is its own recording, so any voice can take any role.
+   Together: a few casts recorded in the same take, a few lines at a time. */
+const ROLES=[...new Set(S.lines.map(l=>l.role))],T=S.together,clips={},wins={};
+let cast=Object.assign({},S.cast,st.cast||{}),mode='apart',tc=0,sl=0,sa=null,sOn=false,sTimer=0,sRaf=0,held=0;
 ROLES.forEach(r=>{if(!BY[cast[r]])cast[r]=S.cast[r];});
-function clip(voice,n){const k=voice+n;if(!clips[k]){const a=new Audio(S.audio+voice.toLowerCase()+'/'+String(n).padStart(2,'0')+'.mp3');a.preload='auto';a.onerror=()=>{$('#snow').textContent='That recording didn’t load.';sStop();};clips[k]=a;}return clips[k];}
-function sStop(){clearTimeout(sTimer);if(sa){sa.onended=null;sa.pause();}sOn=false;sPaint();}
-function sPlay(i,frac=0){clearTimeout(sTimer);if(sa){sa.onended=null;sa.pause();}sl=i;sOn=true;const l=S.lines[i],a=sa=clip(cast[l.role],l.n);
-  a.onended=()=>{if(sa!==a)return;if(i+1>=S.lines.length){sOn=false;sl=0;sPaint();return;}sTimer=setTimeout(()=>sPlay(i+1),S.lines[i+1].part!==l.part?900:230);};
-  const start=()=>{if(sa!==a||!sOn)return;a.currentTime=frac*(a.duration||0);a.play().catch(()=>{});};a.readyState?start():(a.onloadedmetadata=start,a.load());
-  if(S.lines[i+1])clip(cast[S.lines[i+1].role],S.lines[i+1].n);sPaint();
-  const el=$(`.ln[data-i="${i}"]`),r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
-function sPaint(){$$('.ln').forEach((b,i)=>{const l=S.lines[i],v=BY[cast[l.role]];b.style.setProperty('--c',v.color);b.querySelector('.a').textContent=v.voice;b.classList.toggle('on',i===sl&&(sOn||(sa&&sa.currentTime>0)));b.setAttribute('aria-current',String(i===sl&&sOn));});
-  $$('.role').forEach(c=>{const v=BY[cast[c.dataset.r]];c.style.setProperty('--c',v.color);c.querySelector('select').value=v.voice;c.querySelector('.a').textContent=v.style+', '+v.pitch_hz+' Hz';});
-  $('#sp').textContent=sOn?'Pause':'Play';$('#snow').textContent=sOn?S.lines[sl].role+': '+cast[S.lines[sl].role]:'';}
-/* Recasting mid-line: the new voice picks up at the same share of the line. */
-function recast(role,voice){const mid=sOn&&sa&&S.lines[sl].role===role&&!sa.ended,frac=mid&&sa.duration?Math.min(.97,sa.currentTime/sa.duration):0;cast[role]=voice;st.cast=cast;save();if(mid)sPlay(sl,frac);else sPaint();}
+const now=()=>mode==='together'?T.casts[tc].cast:cast;
+const fail=()=>{$('#snow').textContent='That recording didn’t load.';sStop();};
+function clip(voice,n){const k=voice+n;if(!clips[k]){const a=new Audio(S.audio+voice.toLowerCase()+'/'+String(n).padStart(2,'0')+'.mp3');a.preload='auto';a.onerror=fail;clips[k]=a;}return clips[k];}
+function win(c,w){const k=c+'/'+w;if(!wins[k]){const a=new Audio(T.audio+T.casts[c].windows[w].file);a.preload='auto';a.onerror=fail;wins[k]=a;}return wins[k];}
+/* Where line i sits inside a take recorded together: which stretch, and its start and end in seconds. */
+function spot(c,i){const n=S.lines[i].n,ws=T.casts[c].windows,w=ws.findIndex(x=>x.lines.includes(n)),k=ws[w].lines.indexOf(n);return {w,a:ws[w].starts[k],b:k+1<ws[w].lines.length?ws[w].starts[k+1]:ws[w].duration_sec};}
+/* How far through the current line we are, from 0 to 1, in either setting. */
+function share(){if(!sa||sa.ended)return 0;if(mode==='apart')return sa.duration?Math.min(.97,sa.currentTime/sa.duration):0;const p=spot(tc,sl);return Math.min(.97,Math.max(0,(sa.currentTime-p.a)/(p.b-p.a)));}
+function halt(){clearTimeout(sTimer);cancelAnimationFrame(sRaf);if(sa){sa.onended=null;sa.pause();}}
+function sStop(){held=sOn?share():held;halt();sOn=false;sPaint();}
+function follow(i){const el=$(`.ln[data-i="${i}"]`),r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-20)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+function after(i,part){if(i+1>=S.lines.length){sOn=false;sl=0;held=0;sPaint();return;}sTimer=setTimeout(()=>sPlay(i+1),S.lines[i+1].part!==part?900:230);}
+function sPlay(i,frac=0){halt();sl=i;sOn=true;held=0;const l=S.lines[i];let a,t0;
+  if(mode==='apart'){a=sa=clip(cast[l.role],l.n);t0=()=>frac*(a.duration||0);a.onended=()=>{if(sa===a)after(i,l.part);};if(S.lines[i+1])clip(cast[S.lines[i+1].role],S.lines[i+1].n);}
+  else{const p=spot(tc,i),ws=T.casts[tc].windows[p.w];a=sa=win(tc,p.w);t0=()=>p.a+frac*(p.b-p.a);
+    a.onended=()=>{if(sa!==a)return;cancelAnimationFrame(sRaf);const last=S.lines.findIndex(x=>x.n===ws.lines[ws.lines.length-1]);after(last,S.lines[last].part);};
+    const tick=()=>{if(sa!==a||!sOn)return;const k=Math.max(0,ws.starts.findLastIndex(s=>s<=a.currentTime+.02)),j=S.lines.findIndex(x=>x.n===ws.lines[k]);if(j!==sl&&a.currentTime>t0()-.05){sl=j;sPaint();follow(j);}sRaf=requestAnimationFrame(tick);};
+    if(T.casts[tc].windows[p.w+1])win(tc,p.w+1);a.onplaying=()=>{cancelAnimationFrame(sRaf);sRaf=requestAnimationFrame(tick);};}
+  const start=()=>{if(sa!==a||!sOn)return;a.currentTime=t0();a.play().catch(()=>{});};a.readyState?start():(a.onloadedmetadata=start,a.load());sPaint();follow(i);}
+/* The color on a line is always the color of the voice that plays it. */
+function sPaint(){const c=now(),tog=mode==='together';
+  $$('.ln').forEach((b,i)=>{const l=S.lines[i],v=BY[c[l.role]];b.style.setProperty('--c',v.color);b.querySelector('.a').textContent=v.voice;b.classList.toggle('on',i===sl&&(sOn||held>0));b.setAttribute('aria-current',String(i===sl&&sOn));});
+  $$('.role').forEach(card=>{const v=BY[c[card.dataset.r]],s=card.querySelector('select');card.style.setProperty('--c',v.color);s.value=v.voice;s.disabled=tog;card.querySelector('.a').textContent=v.style+', '+v.pitch_hz+' Hz';});
+  $('#tpick').hidden=!tog;$('#shuf').hidden=tog;$('#tcast').value=String(tc);$$('[name=mode]').forEach(r=>r.checked=r.value===mode);
+  $('#sp').textContent=sOn?'Pause':'Play';$('#snow').textContent=sOn?S.lines[sl].role+': '+c[S.lines[sl].role]:'';}
+/* Changing a voice, a cast or the setting mid-line: the new recording picks up at the same share of the line. */
+function carry(change){const on=sOn,f=on?share():0;change();if(on)sPlay(sl,f);else{held=0;sPaint();}}
+function recast(role,voice){if(sOn&&S.lines[sl].role!==role){cast[role]=voice;st.cast=cast;save();if(S.lines[sl+1])clip(cast[S.lines[sl+1].role],S.lines[sl+1].n);return sPaint();}carry(()=>{cast[role]=voice;st.cast=cast;save();});}
 $('#cast').innerHTML=ROLES.map(r=>`<div class="role" data-r="${esc(r)}"><b>${esc(r)}</b><select aria-label="Voice for ${esc(r)}">${V.voices.map(v=>`<option value="${v.voice}">${v.voice} — ${v.style}</option>`).join('')}</select><span class="a"></span></div>`).join('');
+$('#tcast').innerHTML=T.casts.map((c,i)=>`<option value="${i}">${ROLES.map(r=>c.cast[r]).join(', ')}</option>`).join('');
+const NUM=['no','one','two','three','four','five','six','seven','eight','nine'][T.casts.length]||T.casts.length;$('#tn').textContent=NUM;$$('.tn2').forEach(x=>x.textContent=NUM);
 let part='';$('#script').innerHTML=S.lines.map((l,i)=>(l.part!==part?`<h3>${esc(part=l.part)}</h3>`:'')+`<button class="ln" data-i="${i}"><span class="who"><b>${esc(l.role)}</b><span class="a"></span></span><span class="tx">${esc(l.text)}</span></button>`).join('');
 $('#cast').addEventListener('change',e=>{const c=e.target.closest('.role');if(c)recast(c.dataset.r,e.target.value);});
+$('#tcast').onchange=e=>carry(()=>{tc=+e.target.value;});
+$$('[name=mode]').forEach(r=>r.onchange=()=>{if(r.checked&&r.value!==mode){const f=sOn?share():0,on=sOn;halt();mode=r.value;if(on)sPlay(sl,f);else{held=0;sa=null;sPaint();}}});
 $('#script').addEventListener('click',e=>{const b=e.target.closest('.ln');if(b)sPlay(+b.dataset.i);});
-$('#sp').onclick=()=>{if(sOn){clearTimeout(sTimer);sa&&sa.pause();sOn=false;sPaint();}else if(sa&&sa.currentTime>0&&!sa.ended&&sa===clip(cast[S.lines[sl].role],S.lines[sl].n)){sOn=true;sa.play().catch(()=>{});sPaint();}else sPlay(sl);};
+$('#sp').onclick=()=>{if(sOn)sStop();else sPlay(sl,held);};
 $('#top').onclick=()=>sPlay(0);
-$('#shuf').onclick=()=>{const pool=[...V.voices].sort(()=>Math.random()-.5);ROLES.forEach((r,i)=>recast(r,pool[i].voice));};
+$('#shuf').onclick=()=>{const pool=[...V.voices].sort(()=>Math.random()-.5);carry(()=>{ROLES.forEach((r,i)=>cast[r]=pool[i].voice);st.cast=cast;save();});};
 
 /* ---------- tabs ---------- */
 function show(which,focus){['poem','scene'].forEach(k=>{const on=k===which,t=$('#t-'+k);t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;$('#p-'+k).hidden=!on;if(on&&focus)t.focus();});stop();sStop();if(location.hash.slice(1)!==which)history.replaceState(null,'','#'+which);}
