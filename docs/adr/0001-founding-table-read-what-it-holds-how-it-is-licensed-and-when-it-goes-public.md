@@ -10,10 +10,10 @@ adr teaching map: the example is not the teaching — these are the up-links fro
 
 - **Date**: 2026-12-17
 - **Iteration**: 1
-- **Status**: Draft
+- **Status**: Accepted
 - **Deciders**: Jérémie Lumbroso, Galley 5.2 (`galley@workprint`), Mint 5 (`mint@lumbroso-hq`)
 
-**TL;DR**: Table Read is built and private; it goes public once Jérémie chooses how the recordings are licensed, because two of Google's documents pull in different directions on redistributing them.
+**TL;DR**: Table Read is public under CC BY 4.0, recordings included; two of Google's documents seemed to pull in different directions on redistributing them, and the reading that lets Workprint exist at all settles it.
 
 ---
 
@@ -63,7 +63,7 @@ Jérémie, 2026-12-17, on the voices étude and the two naming briefs: *"You hav
 ## Questions
 
 ### QST-RECORDINGS-LICENSE: On what terms do the recordings go public?
-- Status: unanswered
+- Status: answered
 - Why asking: the repo is ready, and this is the only thing between it and publication. Your seed asked for Creative Commons attribution; the terms reading above makes that the bolder of the available choices for the recordings specifically.
 - Need: pick a letter (or override — any shape answers)
 
@@ -75,8 +75,11 @@ Options:
 **Recommendation**: (by galley, claude-fable-5-2, 2026-12-17)
 **B — Page public, recordings listen-only.** *Rationale*: it delivers the purpose stated in the seed (a page people find by searching, which shows our expertise) while avoiding the one verb in section 5(e), "sublicense", that option A plainly performs. It also puts no license on material that could be used to clone a voice. The timings and the method, which are the parts we made, stay freely reusable. *Confidence*: 0.6 — because the Additional Terms' own wording expects generated content to be published, but I'm reading contract language without legal training and found no Google statement on publishing TTS output specifically. *If wrong*: if a lawyer reads 5(e) as not reaching generated content at all, A is strictly better and costs nothing extra; if they read it as reaching even public playback, only C is safe.
 
-**ANS:** (by Jérémie Lumbroso)
-[Fill this in]
+**Recommendation**: (by galley, claude-fable-5-2, 2026-12-17, revised the same day; this replaces the pick above)
+**A — Everything CC BY.** *Rationale*: Jérémie's objection, which I couldn't answer: *"If we'd get in trouble for a dataset on sample sentences, what about the podcasts we're hoping to build??"* Workprint itself publishes Gemini-generated speech, in far larger amounts than this poem. If section 5(e) reached generated speech, Workprint would breach it every day, and so would every app built on a generative API. The only sensible reading is that 5(e) covers third-party content an API passes along, and the Additional Terms cover what we generate. The cloning worry falls the same way: published episodes already give anyone hours of these voices. So B protects nothing that Workprint doesn't already expose, and it costs the reusability the seed asked for. *Confidence*: 0.8 — because the argument is structural and doesn't depend on my reading of a clause; what keeps it under 0.9 is that no lawyer has looked. *If wrong*: the problem would be Workprint's as a whole and not this repo's, so the fix would be a legal review of Workprint as a whole; until one says otherwise, nothing here flips the pick back to B.
+
+**ANS:** (by Jérémie Lumbroso, 2026-12-17, in conversation; recorded by Galley 5.2)
+A — Everything CC BY. He asked for the repo to be published once its history was cleaned.
 
 ---
 
@@ -86,14 +89,14 @@ NOT: on your answer of A or B, Galley makes the repo public and serves the page 
 
 ## Decision
 
-Pending Jérémie's answer above. Everything in "Settled at founding" stands unless he corrects it.
+Option A. Everything in the repo is offered under CC BY 4.0, with a request not to clone the voices or train on them. Everything in "Settled at founding" stands unless Jérémie corrects it.
 
 ## Action Items
 
 - [x] Found the repo from template-A, adopt the kintsugi lock, fill every placeholder — Owner: Galley 5.2
 - [x] Bring in the 30 recordings, the text and the timings; build the page; add a gate that checks them — Owner: Galley 5.2
 - [x] Read Google's and OpenRouter's terms in full — Owner: Galley 5.2
-- [ ] Answer `QST-RECORDINGS-LICENSE` — Owner: Jérémie Lumbroso
+- [x] Answer `QST-RECORDINGS-LICENSE` — Owner: Jérémie Lumbroso
 - [ ] Apply the answer, make the repo public, turn on Pages — Owner: Galley 5.2
 - [ ] Re-read the Prohibited Use Policy after its 2027-01-05 update — Owner: Galley 5.2
 - [ ] Add the two-voice dialogue (Wilde's handbag scene, per the model council) — Owner: Galley 5.2
