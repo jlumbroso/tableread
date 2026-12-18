@@ -7,7 +7,7 @@ This repository holds one short text read by every core voice of a speech model,
 and a page for comparing them: press play on one voice, then on another, and it
 takes over at the same place in the text.
 
-Open `index.html` in a browser.
+**Listen: https://jlumbroso.github.io/tableread/** (or open `index.html` in a browser).
 
 ## What's here
 

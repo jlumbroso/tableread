@@ -250,7 +250,7 @@ If the script was successfully used, append as comments how, and what the outcom
 A public page and dataset where one text is read by many synthetic voices, so a listener can compare them and switch voices without losing their place. This repo holds recordings, texts, timings and the page. It holds no Workprint engine code. <!-- 1-3 sentences; same token as ONBOARDING's — one text serves both -->
 
 ### Current focus:
-First release: Lear's "The Owl and the Pussy-Cat" in the 30 core voices of Gemini 3.8 Flash TTS. The repo is private until Jérémie publishes it; see ADR-0001.
+First release: Lear's "The Owl and the Pussy-Cat" in the 30 core voices of Gemini 3.8 Flash TTS. Public since 2026-12-17 at https://jlumbroso.github.io/tableread/ under CC BY 4.0; see ADR-0001. Next: a dialogue read by pairs of voices.
 
 ### Key decisions made:
 *(List ADRs here as they land, e.g. `- Auth approach — see docs/adr/0001-*.md`. Empty at birth is healthy.)*

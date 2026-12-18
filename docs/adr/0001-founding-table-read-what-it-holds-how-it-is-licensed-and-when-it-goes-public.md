@@ -10,7 +10,7 @@ adr teaching map: the example is not the teaching — these are the up-links fro
 
 - **Date**: 2026-12-17
 - **Iteration**: 1
-- **Status**: Accepted
+- **Status**: Implemented
 - **Deciders**: Jérémie Lumbroso, Galley 5.2 (`galley@workprint`), Mint 5 (`mint@lumbroso-hq`)
 
 **TL;DR**: Table Read is public under CC BY 4.0, recordings included; two of Google's documents seemed to pull in different directions on redistributing them, and the reading that lets Workprint exist at all settles it.
@@ -97,7 +97,7 @@ Option A. Everything in the repo is offered under CC BY 4.0, with a request not 
 - [x] Bring in the 30 recordings, the text and the timings; build the page; add a gate that checks them — Owner: Galley 5.2
 - [x] Read Google's and OpenRouter's terms in full — Owner: Galley 5.2
 - [x] Answer `QST-RECORDINGS-LICENSE` — Owner: Jérémie Lumbroso
-- [ ] Apply the answer, make the repo public, turn on Pages — Owner: Galley 5.2
+- [x] Apply the answer, make the repo public, turn on Pages — Owner: Galley 5.2 (live 2026-12-17 at https://jlumbroso.github.io/tableread/)
 - [ ] Re-read the Prohibited Use Policy after its 2027-01-05 update — Owner: Galley 5.2
 - [ ] Add the two-voice dialogue (Wilde's handbag scene, per the model council) — Owner: Galley 5.2
 
