@@ -84,8 +84,8 @@ The provider's terms restrict that, and it isn't what this project is for.
 
 ## Credits
 
-Made by Jérémie Lumbroso and the Workprint crew. Powered by
-[workprint.fm](https://workprint.fm).
+Made by Jérémie Lumbroso and the Workprint crew. Powered by Workprint, the technology
+behind [ThinkThrough](https://thinkthrough.fm).
 
 Gemini is a trademark of Google LLC. This project isn't affiliated with or endorsed
 by Google.
